@@ -41,11 +41,11 @@ function getNavItems(role, userId) {
       href: "/dashboard/buyer/profile",
       label: "Profile Management",
     },
-    {
-      icon: Gear,
-      href: "/dashboard/buyer/settings",
-      label: "Settings",
-    },
+    // {
+    //   icon: Gear,
+    //   href: "/dashboard/buyer/settings",
+    //   label: "Settings",
+    // },
   ];
 
   const sellerNavItems = [
@@ -75,11 +75,11 @@ function getNavItems(role, userId) {
       href: "/dashboard/buyer/billing",
       label: "Billing",
     },
-    {
-      icon: Gear,
-      href: "/dashboard/seller/settings",
-      label: "Settings",
-    },
+    // {
+    //   icon: Gear,
+    //   href: "/dashboard/seller/settings",
+    //   label: "Settings",
+    // },
   ];
 
   return role === "seller"

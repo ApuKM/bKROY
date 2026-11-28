@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, Avatar, Button, Chip } from "@heroui/react";
+import { Card, Avatar, Chip } from "@heroui/react";
 import {
   FiMail,
   FiPhone,
@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import { redirect } from "next/navigation";
 import { getBuyerProfile } from "@/lib/api/user";
+import EditProfileModal from "./EditProfileModal";
 
 export const metadata = {
   title: "My Profile | bKroy",
@@ -18,7 +19,7 @@ export const metadata = {
 export default async function BuyerProfilePage() {
   const profile = await getBuyerProfile();
 
-//   console.log("profile", profile)
+  //   console.log("profile", profile)
 
   if (!profile) {
     redirect("/auth/login");
@@ -45,16 +46,10 @@ export default async function BuyerProfilePage() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
             {/* Avatar & Name */}
             <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-end -mt-12 relative z-10">
-              <Avatar
-                src={profile.image || undefined}
-                name={profile.name}
-                className="w-28 h-28 text-large border-4 border-zinc-950 bg-zinc-800 text-white shadow-xl"
-                fallback={
-                  <span className="text-3xl font-bold">
-                    {profile.name?.charAt(0).toUpperCase()}
-                  </span>
-                }
-              />
+              <Avatar className="w-28 h-28 text-large border-4 border-zinc-950 bg-zinc-800 text-white shadow-xl">
+                <Avatar.Image alt={profile.name} src={profile.image} />
+                <Avatar.Fallback>{profile.name}</Avatar.Fallback>
+              </Avatar>
               <div className="text-center sm:text-left mb-1">
                 <h1 className="text-2xl font-bold text-white tracking-tight">
                   {profile.name}
@@ -74,12 +69,7 @@ export default async function BuyerProfilePage() {
             </div>
 
             {/* Edit Button */}
-            <Button
-              className="bg-white/5 border border-white/10 text-white hover:bg-white/10 w-full sm:w-auto"
-              startContent={<FiEdit3 />}
-            >
-              Edit Profile
-            </Button>
+            <EditProfileModal profile={profile} />
           </div>
         </Card.Content>
       </Card>
