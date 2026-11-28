@@ -27,8 +27,8 @@ const HandleStatusCode = (res) => {
 };
 
 export const serverFetch = async (path) => {
-  const headers = await AuthHeader();
-
+  const headers = await AuthHeader(); // Ensure you get the token
+  
   const res = await fetch(`${baseUrl}${path}`, {
     headers: {
       ...headers,
@@ -36,9 +36,12 @@ export const serverFetch = async (path) => {
     },
   });
 
-  // console.log("res from serverFetch:", res);
+  if (!res.ok) {
+    const text = await res.text();
+    console.error(`API Error on ${path}:`, res.status, text.substring(0, 100));
+    throw new Error(`API error: ${res.status}`);
+  }
 
-  // 3. Use existing handler to catch 401/403 redirects, or return JSON
   return HandleStatusCode(res);
 };
 

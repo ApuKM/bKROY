@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@heroui/react";
+import Link from "next/link";
 import { FiClock, FiCheckCircle, FiXCircle } from "react-icons/fi";
 
 // Accept transactions as a prop, defaulting to an empty array
@@ -35,28 +37,45 @@ export default function BuyerPaymentHistory({ transactions = [] }) {
                 <th className="px-6 py-4">Transaction ID</th>
                 <th className="px-6 py-4">Date</th>
                 <th className="px-6 py-4">Amount</th>
+                <th className="px-6 py-4">Method</th>
                 <th className="px-6 py-4">Status</th>
+                <th className="px-6 py-4">Details</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-800">
               {safeTransactions.map((t) => (
-                <tr key={t._id} className="transition-colors hover:bg-[#27272a]/30">
-                  <td className="px-6 py-4 font-medium text-white">{t.transactionId}</td>
+                <tr
+                  key={t._id}
+                  className="transition-colors hover:bg-[#27272a]/30"
+                >
+                  <td className="px-6 py-4 font-medium text-white">
+                    {t.transactionId}
+                  </td>
                   <td className="px-6 py-4">
                     {new Date(t.paymentDate).toLocaleDateString("en-US", {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
                     })}
                   </td>
                   <td className="px-6 py-4 font-bold text-[#0A7C6E]">
                     ৳ {t.paymentAmount?.toLocaleString()}
+                  </td>
+                  <td className="px-6 py-4 font-medium text-white">
+                    {t.paymentMethod}
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
                       {getStatusIcon(t.paymentStatus)}
                       <span className="capitalize">{t.paymentStatus}</span>
                     </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <Link href={`/products/${t.productId}`} passHref>
+                      <Button className="w-full bg-[#0A7C6E] text-white hover:bg-[#08685d]">
+                        Product
+                      </Button>
+                    </Link>
                   </td>
                 </tr>
               ))}
@@ -67,4 +86,3 @@ export default function BuyerPaymentHistory({ transactions = [] }) {
     </div>
   );
 }
-

@@ -60,9 +60,6 @@ export default async function WishlistPage() {
         {/* Page Header */}
         <div className="mb-10 border-b border-zinc-800/80 pb-6">
           <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-white">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A7C6E]/10 text-[#0A7C6E]">
-              <FiHeart size={24} />
-            </div>
             My Wishlist
           </h1>
           <p className="mt-3 text-zinc-400">

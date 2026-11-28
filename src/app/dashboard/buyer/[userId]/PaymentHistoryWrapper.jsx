@@ -1,15 +1,16 @@
 import { Suspense } from "react";
 import BuyerPaymentHistory from "./BuyerPaymentHistory";
-import { getPaymentsOfBuyer } from "@/lib/api/payments";
+import { getPaymentHistory } from "@/lib/api/payments";
+
 
 
 // 1. Inner async component that awaits params & fetches dynamic data
 async function PaymentHistoryLoader({ paramsPromise }) {
-  const { id } = await paramsPromise;
+  const { userId } = await paramsPromise;
   let transactions = [];
 
   try {
-    transactions = await getPaymentsOfBuyer(id);
+    transactions = await getPaymentHistory(userId);
   } catch (error) {
     console.error("Failed to load payment history:", error);
   }

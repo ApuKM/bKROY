@@ -33,12 +33,12 @@ function getNavItems(role, userId) {
     },
     {
       icon: BadgeCent,
-      href: `/dashboard/buyer/payment-history`,
+      href: `/dashboard/buyer/${userId}/payment-history`,
       label: "Payment History",
     },
     {
       icon: PersonPencil,
-      href: "/dashboard/seeker/profile",
+      href: "/dashboard/buyer/profile",
       label: "Profile Management",
     },
     {

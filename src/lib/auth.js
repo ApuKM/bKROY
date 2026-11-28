@@ -4,9 +4,6 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
-  database: mongodbAdapter(db, {
-    client,
-  }),
   emailAndPassword: {
     enabled: true,
   },
@@ -16,6 +13,9 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     },
   },
+  database: mongodbAdapter(db, {
+    client,
+  }),
   user: {
     additionalFields: {
       role: {
