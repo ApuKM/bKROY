@@ -72,8 +72,8 @@ function getNavItems(role, userId) {
     },
     {
       icon: CreditCard,
-      href: "/dashboard/buyer/billing",
-      label: "Billing",
+      href: "/dashboard/seller/wallet",
+      label: "Wallet",
     },
     // {
     //   icon: Gear,
