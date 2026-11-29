@@ -31,7 +31,7 @@ export async function GET(request) {
       sellerInfo: { userId: sellerId, name: metadata.sellerName, email: metadata.sellerEmail },
       productId: metadata.productId,
       paymentStatus: "paid",
-      orderStatus: "processing",
+      orderStatus: "pending",
     };
 
     try {

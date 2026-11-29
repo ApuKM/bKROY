@@ -5,6 +5,15 @@ export const getOrdersOfBuyer = async (buyerId) => {
   return serverFetch(`/api/orders/buyer/${buyerId}`);
 };
 
+export const getOrdersOfSeller = async () => {
+  try {
+    return await serverFetch(`/api/orders/seller`);
+  } catch (error) {
+    console.error("Failed to fetch seller orders:", error);
+    return [];
+  }
+};
+
 export const getWishListOfBuyer = async (buyerId) => {
   if (!buyerId) return [];
   return serverFetch(`/api/wish-list/${buyerId}`);
@@ -30,5 +39,3 @@ export const getBuyerStats = async (buyerId) => {
     };
   }
 };
-
-

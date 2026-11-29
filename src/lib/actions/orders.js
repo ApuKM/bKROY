@@ -10,9 +10,20 @@ export const makeAnOrder = async (orderInfo) => {
 };
 
 export const deleteAnOrder = async (orderId) => {
-  console.log("orderIs from deleteAnOrder", orderId)
+  console.log("orderIs from deleteAnOrder", orderId);
   const result = serverMutation(`/api/orders/${orderId}`, null, "DELETE");
   revalidatePath("/api/orders");
+  return result;
+};
+
+//Seller
+export const updateOrderStatus = async (orderId, status) => {
+  const result = await serverMutation(
+    `/api/orders/${orderId}/status`,
+    { status },
+    "PATCH",
+  );
+  revalidatePath("/dashboard/seller/orders");
   return result;
 };
 
@@ -23,6 +34,10 @@ export const createAWishList = async (wishListInfo) => {
 };
 
 export const deleteAWishList = async (productId, userId) => {
-  revalidatePath("/api/wish-list"); 
-  return serverMutation(`/api/wish-list/${productId}/${userId}`, null, "DELETE");
+  revalidatePath("/api/wish-list");
+  return serverMutation(
+    `/api/wish-list/${productId}/${userId}`,
+    null,
+    "DELETE",
+  );
 };
