@@ -8,3 +8,12 @@ export const getBuyerProfile = async () => {
     return null;
   }
 };
+
+export const getSellerProfile = async () => {
+  try {
+    return await serverFetch(`/api/seller/profile`);
+  } catch (error) {
+    console.error("Failed to fetch buyer profile:", error);
+    return null;
+  }
+};

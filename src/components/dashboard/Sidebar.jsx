@@ -66,7 +66,7 @@ function getNavItems(role, userId) {
     },
     {
       icon: PersonPencil,
-      href: "/dashboard/seller",
+      href: "/dashboard/seller/profile",
       label: "Profile",
       exact: true,
     },

@@ -8,3 +8,9 @@ export const updateBuyerProfile = async (profileData) => {
   revalidatePath("/dashboard/buyer/profile"); 
   return result;
 };
+
+export const updateSellerProfile = async (profileData) => {
+  const result = await serverMutation("/api/seller/profile", profileData, "PUT");
+  revalidatePath("/dashboard/seller/profile"); 
+  return result;
+};

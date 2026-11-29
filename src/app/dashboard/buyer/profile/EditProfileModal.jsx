@@ -39,7 +39,7 @@ export default function EditProfileModal({ profile }) {
       // 2. Programmatically close the modal using the hook's new method
       overlayState.close();
     } catch (error) {
-      toast.error("Failed to update profile");
+      toast.warning("Failed to update profile");
       console.error(error);
     } finally {
       setIsLoading(false);
