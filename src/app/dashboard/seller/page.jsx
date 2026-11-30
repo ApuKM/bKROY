@@ -1,37 +1,40 @@
 import React from "react";
 import { Card } from "@heroui/react";
-import { ShoppingBag, Clock, Package, BadgeCent } from "lucide-react";
+import {CircleCheck, CircleDollar, Sack} from '@gravity-ui/icons';
+import { MdPendingActions } from "react-icons/md";
 import SalesAnalytics from "@/components/dashboard/SalesAnalytics";
 import { Button } from "@heroui/react";
+import { getWalletStats } from "@/lib/api/payments";
 
-const stats = [
-  {
-    id: 1,
-    title: "Total Products",
-    value: 48,
-    icon: Package,
-  },
-  {
-    id: 2,
-    title: "Total Sales",
-    value: 326,
-    icon: ShoppingBag,
-  },
-  {
-    id: 3,
-    title: "Total Revenue",
-    value: "$12,540",
-    icon: BadgeCent,
-  },
-  {
-    id: 4,
-    title: "Pending Orders",
-    value: 14,
-    icon: Clock,
-  },
-];
+export default async function BuyerDashboardOverview() {
+  const {totalEarned, availableBalance, pendingWithdrawals, completedWithdrawals} = await getWalletStats();
 
-export default function BuyerDashboardOverview() {
+  const stats = [
+    {
+      id: 1,
+      title: "Total Earned",
+      value: (totalEarned ?? 0),
+      icon: Sack,
+    },
+    {
+      id: 2,
+      title: "Available Balance",
+      value: (availableBalance ?? 0),
+      icon: CircleDollar,
+    },
+    {
+      id: 3,
+      title: "Pending Withdrawals",
+      value: pendingWithdrawals,
+      icon: MdPendingActions,
+    },
+    {
+      id: 4,
+      title: "Completed Withdrawals",
+      value: completedWithdrawals,
+      icon: CircleCheck,
+    },
+  ];
   return (
     <div className="space-y-8">
       {/* Header */}{" "}

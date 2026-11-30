@@ -16,6 +16,8 @@ export const getWalletStats = async () => {
     return await serverFetch(`/api/seller/wallet/stats`);
   } catch (error) {
     return {
+      grossSales: 0,
+      platformFees: 0,
       totalEarned: 0,
       availableBalance: 0,
       pendingWithdrawals: 0,
@@ -27,6 +29,27 @@ export const getWalletStats = async () => {
 export const getWithdrawalHistory = async () => {
   try {
     return await serverFetch(`/api/seller/wallet/withdrawals`);
+  } catch (error) {
+    return [];
+  }
+};
+
+//Admin stats
+export const getPlatformStats = async () => {
+  try {
+    return await serverFetch(`/api/admin/stats`);
+  } catch (error) {
+    return {
+      totalGrossVolume: 0,
+      platformRevenue: 0,
+      totalSellerLiabilities: 0,
+    };
+  }
+};
+
+export const getAllWithdrawalRequests = async () => {
+  try {
+    return await serverFetch(`/api/admin/withdrawals`);
   } catch (error) {
     return [];
   }

@@ -11,12 +11,17 @@ import {
   Plus,
   Briefcase,
   PencilToLine,
+  Persons,
+  Box,
+  Sack,
+  Globe,
 } from "@gravity-ui/icons";
-
+import { GrOverview } from "react-icons/gr";
 import { Button, Drawer } from "@heroui/react";
 import { MdBorderColor } from "react-icons/md";
 import { SiWish } from "react-icons/si";
 import { BadgeCent } from "lucide-react";
+import { Settings } from "lucide-react";
 
 // Navigation configuration
 function getNavItems(role, userId) {
@@ -41,11 +46,11 @@ function getNavItems(role, userId) {
       href: "/dashboard/buyer/profile",
       label: "Profile Management",
     },
-    // {
-    //   icon: Gear,
-    //   href: "/dashboard/buyer/settings",
-    //   label: "Settings",
-    // },
+    {
+      icon: Gear,
+      href: "/dashboard/buyer/settings",
+      label: "Settings",
+    },
   ];
 
   const sellerNavItems = [
@@ -75,16 +80,51 @@ function getNavItems(role, userId) {
       href: "/dashboard/seller/wallet",
       label: "Wallet",
     },
-    // {
-    //   icon: Gear,
-    //   href: "/dashboard/seller/settings",
-    //   label: "Settings",
-    // },
+    {
+      icon: Gear,
+      href: "/dashboard/seller/settings",
+      label: "Settings",
+    },
+  ];
+
+  const adminNavItems = [
+    {
+      icon: GrOverview,
+      href: "/dashboard/admin",
+      label: "Overview",
+    },
+    {
+      icon: Persons,
+      href: "/dashboard/admin/manage-users",
+      label: "Manage Users",
+    },
+    {
+      icon: Box,
+      href: "/dashboard/admin/manage-products",
+      label: "Manage Products",
+    },
+    {
+      icon: Sack,
+      href: "/dashboard/admin/payouts-revenue",
+      label: "Payouts & Revenue",
+    },
+    {
+      icon: Globe,
+      href: "/dashboard/admin/global-orders",
+      label: "Global Orders",
+    },
+    {
+      icon: Settings,
+      href: "/dashboard/admin/platform-settings",
+      label: "Platform Settings",
+    },
   ];
 
   return role === "seller"
     ? sellerNavItems
-    : buyerNavItems;
+    : role === "buyer"
+      ? buyerNavItems
+      : adminNavItems;
 }
 
 export function Sidebar({ role, userId }) {
@@ -98,10 +138,7 @@ export function Sidebar({ role, userId }) {
       return pathname === item.href;
     }
 
-    return (
-      pathname === item.href ||
-      pathname.startsWith(`${item.href}/`)
-    );
+    return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
 
   const navContent = (
@@ -156,14 +193,10 @@ export function Sidebar({ role, userId }) {
               <Drawer.CloseTrigger />
 
               <Drawer.Header>
-                <Drawer.Heading>
-                  Navigation
-                </Drawer.Heading>
+                <Drawer.Heading>Navigation</Drawer.Heading>
               </Drawer.Header>
 
-              <Drawer.Body>
-                {navContent}
-              </Drawer.Body>
+              <Drawer.Body>{navContent}</Drawer.Body>
             </Drawer.Dialog>
           </Drawer.Content>
         </Drawer.Backdrop>

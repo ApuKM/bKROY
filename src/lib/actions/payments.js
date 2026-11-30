@@ -9,3 +9,14 @@ export const requestWithdrawal = async (data) => {
   revalidatePath("/dashboard/seller/wallet"); // Refresh data instantly
   return result;
 };
+
+//Admin
+export const processWithdrawalRequest = async (requestId, status) => {
+  const result = await serverMutation(
+    `/api/admin/withdrawals/${requestId}`,
+    { status },
+    "PATCH",
+  );
+  revalidatePath("/dashboard/admin/payouts"); // Refresh the admin UI instantly
+  return result;
+};
