@@ -1,7 +1,7 @@
 import { getUserSession } from "@/lib/core/session";
 import { redirect } from "next/navigation";
 import { FiTrendingUp, FiActivity, FiDollarSign } from "react-icons/fi";
-import { getAllWithdrawalRequests, getPlatformStats } from "@/lib/api/payments";
+import { getAllWithdrawalRequests, getPlatformStats, getRevenueChartData } from "@/lib/api/payments";
 import AdminPayoutsTable from "./AdminPayoutsTable";
 import RevenueChartWrapper from "./RevenueChartWrapper";
 
@@ -19,6 +19,8 @@ export default async function AdminPayoutsPage() {
   console.log("stats", stats);
   const requests = await getAllWithdrawalRequests();
   console.log("requests", requests);
+  const chartData = await getRevenueChartData();
+  console.log("chartData", chartData);
 
   return (
     <div className="space-y-8">
@@ -75,7 +77,7 @@ export default async function AdminPayoutsPage() {
           </h2>
           <div className="flex-1 min-h-0">
             {/* Renders the Skeleton instantly, swaps to Chart when JS loads */}
-            <RevenueChartWrapper />
+            <RevenueChartWrapper chartData={chartData} />
           </div>
         </div>
 

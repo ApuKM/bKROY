@@ -35,7 +35,7 @@ export default function RequestPayoutModal({ availableBalance }) {
       setIsOpen(false);
       setFormData({ amount: "", method: "bkash", accountDetails: "" });
     } catch (error) {
-      toast.wa("Failed to request payout");
+      toast.warning("Failed to request payout");
     } finally {
       setIsLoading(false);
     }
@@ -68,7 +68,7 @@ export default function RequestPayoutModal({ availableBalance }) {
                   <Input
                     name="amount"
                     type="number"
-                    placeholder="5000"
+                    placeholder="10000"
                     max={availableBalance}
                     value={formData.amount}
                     onChange={(e) =>

@@ -54,3 +54,11 @@ export const getAllWithdrawalRequests = async () => {
     return [];
   }
 };
+
+export const getRevenueChartData = async () => {
+  try {
+    return await serverFetch(`/api/admin/revenue-chart`);
+  } catch (error) {
+    return []; // Return empty array if request fails
+  }
+};

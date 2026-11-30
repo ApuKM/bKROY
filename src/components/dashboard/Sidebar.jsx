@@ -174,7 +174,7 @@ export function Sidebar({ role, userId }) {
   return (
     <>
       {/* Desktop Sidebar */}
-      <div className="hidden lg:block lg:h-full lg:border-r border-zinc-800">
+      <div className="hidden lg:block lg:h-full lg:border-r border-zinc-800 px-3">
         {navContent}
       </div>
 

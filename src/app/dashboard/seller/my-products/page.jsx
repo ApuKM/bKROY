@@ -12,9 +12,11 @@ const MyProductsPage = async () => {
 
   return (
     <div className="max-w-7xl mx-auto bg-black text-white px-4 sm:px-6 ">
-      <div className="text-center  mb-8 space-y-5">
-        <h1 className="text-3xl md:text-4xl font-bold">My Products</h1>
-        <p className="text-zinc-400 font-medium">
+       <div className="mb-8 space-y-2">
+        <h1 className="text-2xl font-semibold text-white">
+          My Products
+        </h1>
+        <p className="text-zinc-400 text-sm mt-1">
           Manage and review all your products.
         </p>
       </div>

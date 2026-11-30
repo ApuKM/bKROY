@@ -36,7 +36,7 @@ export default function SalesAnalytics() {
     <section className="space-y-8 pt-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-white">Sales Analytics</h1>
+        <h1 className="text-3xl font-bold text-white">Sales Analytics (Dummy Data)</h1>
         <p className="mt-2 text-gray-400">
           Track your revenue, sales trends, and top-performing products.
         </p>

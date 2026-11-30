@@ -1,25 +1,34 @@
 import React from "react";
 import { Card } from "@heroui/react";
-import {CircleCheck, CircleDollar, Sack} from '@gravity-ui/icons';
+import { CircleCheck, CircleDollar, Sack } from "@gravity-ui/icons";
 import { MdPendingActions } from "react-icons/md";
 import SalesAnalytics from "@/components/dashboard/SalesAnalytics";
 import { Button } from "@heroui/react";
 import { getWalletStats } from "@/lib/api/payments";
 
 export default async function BuyerDashboardOverview() {
-  const {totalEarned, availableBalance, pendingWithdrawals, completedWithdrawals} = await getWalletStats();
+  const {
+    totalEarned,
+    availableBalance,
+    pendingWithdrawals,
+    completedWithdrawals,
+  } = await getWalletStats();
 
   const stats = [
     {
       id: 1,
       title: "Total Earned",
-      value: (totalEarned ?? 0),
+      value: `৳ ${Number(totalEarned ?? 0).toLocaleString("en-US", {
+        maximumFractionDigits: 2,
+      })}`,
       icon: Sack,
     },
     {
       id: 2,
       title: "Available Balance",
-      value: (availableBalance ?? 0),
+      value: `৳ ${Number(availableBalance ?? 0).toLocaleString("en-US", {
+        maximumFractionDigits: 2,
+      })}`,
       icon: CircleDollar,
     },
     {
@@ -31,7 +40,9 @@ export default async function BuyerDashboardOverview() {
     {
       id: 4,
       title: "Completed Withdrawals",
-      value: completedWithdrawals,
+      value: `৳ ${Number(completedWithdrawals ?? 0).toLocaleString("en-US", {
+        maximumFractionDigits: 2,
+      })}`,
       icon: CircleCheck,
     },
   ];
@@ -43,8 +54,8 @@ export default async function BuyerDashboardOverview() {
           {" "}
           <div>
             {" "}
-            <h1 className="text-3xl font-bold text-white">Welcome Back</h1>
-            <p className="mt-2 text-gray-400">
+            <h1 className="text-2xl font-semibold text-white">Welcome Back</h1>
+            <p className="text-zinc-400 text-sm mt-1">
               Manage your Products, Orders & Sales
             </p>
           </div>

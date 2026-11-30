@@ -14,6 +14,7 @@ export default async function SellerWalletPage() {
   if (!user || user.role !== "seller") redirect("/auth/login");
 
   const stats = await getWalletStats();
+  console.log("stats", stats)
   const history = await getWithdrawalHistory();
 
   return (
@@ -38,7 +39,7 @@ export default async function SellerWalletPage() {
             Available Balance
           </p>
           <h2 className="text-4xl font-bold text-[#0A7C6E]">
-            ৳ {stats?.availableBalance?.toLocaleString() ?? 0}
+            ৳ {stats?.availableBalance?.toLocaleString() || 0}
           </h2>
         </div>
 
@@ -48,7 +49,7 @@ export default async function SellerWalletPage() {
             <FiClock /> Processing Payouts
           </div>
           <h2 className="text-3xl font-bold text-white">
-            ৳ {stats?.pendingWithdrawals?.toLocaleString() ?? 0}
+            ৳ {stats?.pendingWithdrawals?.toLocaleString() || 0}
           </h2>
         </div>
 
@@ -58,13 +59,13 @@ export default async function SellerWalletPage() {
             <FiBriefcase /> Net Earnings
           </div>
           <h2 className="text-3xl font-bold text-white">
-            ৳ {stats?.totalEarned?.toLocaleString() ?? 0}
+            ৳ {stats?.totalEarned?.toLocaleString() || 0}
           </h2>
 
           {/* Transparency Breakdown */}
           <div className="mt-4 flex items-center justify-between text-xs border-t border-white/5 pt-3">
             <span className="text-zinc-500">
-              Gross Sales: ৳ {stats.grossSales.toLocaleString() ?? 0}
+              Gross Sales: ৳ {stats.grossSales.toLocaleString() || 0}
             </span>
             <span className="text-red-400/80">-10% Fee</span>
           </div>
