@@ -6,14 +6,19 @@ import { useRouter } from "next/navigation";
 import { createAWishList, deleteAWishList } from "@/lib/actions/orders";
 import { toast } from "@heroui/react";
 
-export default function WishlistButton({ productId, userId, initialIsSaved }) {
+export default function WishlistButton({
+  userStatus,
+  productId,
+  userId,
+  initialIsSaved,
+}) {
+  const router = useRouter();
   const [isSaved, setIsSaved] = useState(initialIsSaved);
   const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
 
   const toggleWishlist = async () => {
     if (!userId) {
-      router.push("/login");
+      router.push("/auth/login");
       return;
     }
 

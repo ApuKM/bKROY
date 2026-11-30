@@ -17,3 +17,12 @@ export const getSellerProfile = async () => {
     return null;
   }
 };
+
+//Admin
+export const getAllUsers = async () => {
+  try {
+    return await serverFetch(`/api/admin/users`);
+  } catch (error) {
+    return [];
+  }
+};

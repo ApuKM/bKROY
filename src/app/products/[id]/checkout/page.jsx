@@ -4,6 +4,11 @@ import { getUserSession } from "@/lib/core/session";
 import { Suspense } from "react";
 
 export default async function Page({ params }) {
+  const user = await getUserSession();
+  if (user.status === "banned" || user.status === "suspended") {
+    // Send them to the dedicated page
+    redirect("/account-suspended");
+  }
   return (
     <Suspense
       fallback={<div className="min-h-screen animate-pulse bg-zinc-950" />}

@@ -4,10 +4,14 @@ import { Sidebar } from "@/components/dashboard/Sidebar";
 
 export default async function DashboardLayout({ children }) {
   const user = await getUserSession();
-
+  console.log("status", user.status)
   // Protect dashboard routes
   if (!user) {
     redirect("/auth/login");
+  }
+  if (user.status === "banned" || user.status === "suspended") {
+    // Send them to the dedicated page
+    redirect("/account-suspended");
   }
 
   return (

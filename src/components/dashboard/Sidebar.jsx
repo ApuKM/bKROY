@@ -90,7 +90,7 @@ function getNavItems(role, userId) {
   const adminNavItems = [
     {
       icon: GrOverview,
-      href: "/dashboard/admin",
+      href: "/dashboard/admin/anb",
       label: "Overview",
     },
     {
