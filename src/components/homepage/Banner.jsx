@@ -56,7 +56,8 @@ export default function HeroSection() {
 
         {/* Headings */}
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
-          <span className="text-[#0A7C6E]">Buy & Sell</span> Used Items With Ease
+          <span className="text-[#0A7C6E]">Buy & Sell</span> Used Items With
+          Ease
         </h1>
         <p className="text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed mb-10">
           Discover great deals on electronics, vehicles, furniture, fashion, and
@@ -116,10 +117,10 @@ export default function HeroSection() {
         {/* Overlaid Globe Text */}
         <div className="absolute top-16 z-20 text-center w-full px-4">
           <h2 className="text-2xl md:text-3xl font-medium text-gray-300">
-            Assisting over{" "}
-            <span className="font-semibold text-white">15,000</span> job seekers{" "}
-            <br />
-            find their dream positions.
+            Connecting over{" "}
+            <span className="font-semibold text-white">15,000</span> buyers and
+            sellers <br />
+            to trade their ideal products.
           </h2>
           <div className="flex justify-center items-center flex-wrap gap-4 mt-8">
             <Button className="bg-[#0A7C6E] hover:bg-[#08685d] text-white">

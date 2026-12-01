@@ -32,6 +32,15 @@ export const getProductsOfSeller = async (sellerId) => {
   return serverFetch(`/api/products/seller/${sellerId}`);
 };
 
+export async function getProductsByCategory(category) {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/products/category/${category}`,
+    { cache: "no-store" },
+  );
+  if (!res.ok) return { products: [] };
+  return res.json();
+}
+
 //Admin
 export const getAllAdminProducts = async () => {
   try {
