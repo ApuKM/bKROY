@@ -1,27 +1,51 @@
-# Bkroy - Second-Hand Marketplace
+# bKroy - Second-Hand Marketplace
 
 ## Project Purpose
-Bkroy is a robust second-hand product marketplace designed to connect local sellers and buyers seamlessly. It provides a platform where sellers can easily advertise their used goods, and buyers can browse, negotiate, and purchase items safely. The application also includes a comprehensive administration system to monitor user activity, manage listings, and ensure a secure and trustworthy environment for all transactions.
+
+bKroy is a robust second-hand product marketplace designed to connect local sellers and buyers seamlessly. It provides a platform where sellers can easily advertise their used goods, and buyers can browse, filter, and purchase items safely. The application includes a comprehensive administration and wallet system to monitor user activity, manage listings, process payouts, and ensure a secure and trustworthy environment for all transactions.
 
 ## Live URL
-🔗 https://b-kroy.vercel.app/
 
-## Key Features
-* **Role-Based Access Control:** Distinct, secure interfaces and capabilities for Buyers, Sellers, and Admins.
-* **Product Advertisement & Management:** Sellers can easily post ads with images, details, and pricing, while managing their active inventory.
-* **Seamless Checkout & Transactions:** Integrated Stripe payment processing for secure online card payments, alongside options like Cash on Delivery (COD).
-* **Comprehensive Admin Monitoring:** A dedicated admin dashboard to oversee platform activity, manage user accounts, moderate listings, and view key platform metrics.
-* **Interactive Dashboards & Analytics:** Sellers can track ad performance and sales, while buyers can view their payment and order history through intuitive visual charts.
+🔗 https://b-kroy.vercel.app
+
+## Test Credentials
+
+- **Admin Email:** `admin180@gmail.com`
+- **Admin Password:** `123$%Apu`
+
+## Key Features & Role Capabilities
+
+### 🛍️ Buyer Features
+
+- **My Orders & Payment History:** Track recent purchases and view detailed transaction histories.
+- **Wishlist:** Save favorite products for later viewing or purchasing.
+- **Profile Management:** Update personal information and manage account settings.
+- **Advanced Search & Categories:** Browse products through a dedicated categories page or use the main products page to search and filter (generates shareable URLs).
+
+### 🏪 Seller Features
+
+- **Product Management:** Add new second-hand products, monitor active inventory, and edit listings.
+- **Order Fulfillment:** Manage incoming orders by updating their status (`pending`, `processing`, `shipped`, `delivered`, `cancelled`).
+- **Wallet & Payouts:** Analyze sales revenue and request fund payouts from the Admin.
+- **Profile Management:** Maintain public seller identity and contact information.
+
+### 👑 Admin Features
+
+- **Listing Moderation:** Manage all products across the platform (delete inappropriate items, or toggle the `isFeatured` status to showcase specific products on the homepage).
+- **User Management:** Oversee the community with the ability to suspend or permanently ban users.
+- **Revenue & Payout Analytics:** Analyze gross platform earnings, marketplace commission, and total owed to sellers. View payout trends via interactive 6-month charts.
+- **Process Payouts:** Review and approve withdrawal requests from sellers.
 
 ## NPM Packages Used
+
 Here are the major dependencies and tools used to build this project:
 
-* `next` - React framework for building fast, server-rendered, and static web applications.
-* `react` / `react-dom` - Core libraries for building interactive user interfaces.
-* `stripe` - Payment processing backend integration for handling secure online transactions.
-* `mongodb` - Native MongoDB driver for efficient database connection and data storage.
-* `tailwindcss` - Utility-first CSS framework for rapid, responsive UI development.
-* `react-icons` - Library for easily including popular icon sets (like Feather, Material, etc.) in React components.
-* `better-auth` - Comprehensive and secure authentication framework for managing users, sessions, and role-based access (Admin, Buyer, Seller).
-* `react-hook-form` - Performant, flexible, and extensible form library used for seamless validation on product listings, login, and checkout forms.
-* `recharts` - A composable charting library built on React components, used for visualizing sales data and user activity in the dashboards.
+- `next` - React framework for building fast, server-rendered web applications.
+- `react` / `react-dom` - Core libraries for building interactive user interfaces.
+- `stripe` - Payment processing backend integration for handling secure transactions.
+- `mongodb` - Native MongoDB driver for efficient database connection and data storage.
+- `tailwindcss` / `@heroui/react` - Utility-first CSS framework and component library for rapid, responsive UI development.
+- `react-icons` / `lucide-react` - Libraries for easily including popular icon sets.
+- `better-auth` - Comprehensive authentication framework for managing users, sessions, and role-based access.
+- `react-hook-form` - Performant, flexible form library used for seamless validation on listings, login, and checkout forms.
+- `recharts` - A composable charting library used for visualizing sales data, revenue, and payout analytics in the dashboards.

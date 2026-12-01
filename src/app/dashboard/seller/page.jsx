@@ -6,7 +6,7 @@ import SalesAnalytics from "@/components/dashboard/SalesAnalytics";
 import { Button } from "@heroui/react";
 import { getWalletStats } from "@/lib/api/payments";
 
-export default async function BuyerDashboardOverview() {
+export default async function SellerDashboardOverview() {
   const {
     totalEarned,
     availableBalance,
