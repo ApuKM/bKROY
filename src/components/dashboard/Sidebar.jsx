@@ -49,7 +49,7 @@ function getNavItems(role, userId) {
     {
       icon: Gear,
       href: "/dashboard/buyer/settings",
-      label: "Settings",
+      label: "Settings(Working)",
     },
   ];
 
@@ -83,7 +83,7 @@ function getNavItems(role, userId) {
     {
       icon: Gear,
       href: "/dashboard/seller/settings",
-      label: "Settings",
+      label: "Settings(working)",
     },
   ];
 
@@ -111,7 +111,7 @@ function getNavItems(role, userId) {
     {
       icon: Settings,
       href: "/dashboard/admin/platform-settings",
-      label: "Platform Settings",
+      label: "Platform Settings(working)",
     },
   ];
 

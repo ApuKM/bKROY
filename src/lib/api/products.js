@@ -8,8 +8,7 @@ export const getProducts = async (filters) => {
   if (filters.searchQuery) params.append("searchQuery", filters.searchQuery);
   if (filters.category && filters.category !== "All")
     params.append("category", filters.category.toLowerCase());
-  if (filters.sort)
-    params.append("sort", filters.sort);
+  if (filters.sort) params.append("sort", filters.sort);
 
   // NEW: Append Pagination Parameters
   if (filters.page) params.append("page", filters.page.toString());
@@ -31,4 +30,13 @@ export const getProductById = async (id) => {
 export const getProductsOfSeller = async (sellerId) => {
   if (!sellerId) return [];
   return serverFetch(`/api/products/seller/${sellerId}`);
+};
+
+//Admin
+export const getAllAdminProducts = async () => {
+  try {
+    return await serverFetch(`/api/admin/products`);
+  } catch (error) {
+    return [];
+  }
 };

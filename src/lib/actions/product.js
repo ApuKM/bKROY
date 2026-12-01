@@ -18,3 +18,25 @@ export const deleteProduct = async (id) => {
   revalidatePath("/dashboard/seller/my-products");
   return result;
 };
+
+//Admin
+export const toggleProductFeature = async (productId, isFeatured) => {
+  const result = await serverMutation(
+    `/api/admin/products/${productId}/feature`,
+    { isFeatured },
+    "PATCH",
+  );
+  revalidatePath("/dashboard/admin/manage-products");
+  revalidatePath("/"); // Also refresh the homepage so the featured section updates instantly
+  return result;
+};
+
+export const deleteProductAdmin = async (productId) => {
+  const result = await serverMutation(
+    `/api/admin/products/${productId}`,
+    null,
+    "DELETE",
+  );
+  revalidatePath("/dashboard/admin/manage-products");
+  return result;
+};
