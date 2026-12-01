@@ -117,7 +117,7 @@ export default function AppNavbar() {
                   <Dropdown.Menu className="outline-none min-w-[220px] flex flex-col gap-1">
                     <Dropdown.Item
                       className="flex items-center px-3 py-2 rounded-lg text-gray-300 cursor-pointer transition-all outline-none hover:bg-neutral-800 hover:text-white data-[hover=true]:bg-neutral-800 data-[hover=true]:text-white"
-                      onPress={() => router.push("/profile")}
+                      onPress={() => router.push(`/dashboard/${user?.role}/profile`)}
                     >
                       Profile
                     </Dropdown.Item>

@@ -5,7 +5,7 @@ import { serverMutation } from "../core/server";
 
 export const updateBuyerProfile = async (profileData) => {
   const result = await serverMutation("/api/buyer/profile", profileData, "PUT");
-  revalidatePath("/dashboard/buyer/profile");
+  revalidatePath("/", "layout");
   return result;
 };
 
@@ -15,7 +15,7 @@ export const updateSellerProfile = async (profileData) => {
     profileData,
     "PUT",
   );
-  revalidatePath("/dashboard/seller/profile");
+  revalidatePath("/", "layout");
   return result;
 };
 

@@ -11,11 +11,12 @@ import {
   Input,
   toast,
 } from "@heroui/react";
-import { FiImage, FiFileText } from "react-icons/fi";
+import { FiImage, FiFileText, FiX } from "react-icons/fi";
 import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import { createProduct } from "@/lib/actions/product";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+
 
 const inputBaseStyles =
   "w-full bg-zinc-900 border border-zinc-800 text-sm text-zinc-100 rounded-lg px-3 py-2.5 placeholder:text-zinc-500 transition-all duration-200 outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus:border-[#0A7C6E]";
@@ -36,6 +37,21 @@ export default function AddProductForm({ user }) {
     setSelectedFiles((prev) => [...prev, ...files]);
     const previews = files.map((file) => URL.createObjectURL(file));
     setImagePreviews((prev) => [...prev, ...previews]);
+  };
+
+  // --- DELETE IMAGE FUNCTION ---
+  const removeImage = (indexToRemove) => {
+    // Revoke the object URL to avoid memory leaks
+    URL.revokeObjectURL(imagePreviews[indexToRemove]);
+
+    // Remove from files array
+    setSelectedFiles((prev) =>
+      prev.filter((_, index) => index !== indexToRemove),
+    );
+    // Remove from previews array
+    setImagePreviews((prev) =>
+      prev.filter((_, index) => index !== indexToRemove),
+    );
   };
 
   const uploadImageToImgBB = async (file) => {
@@ -60,11 +76,16 @@ export default function AddProductForm({ user }) {
   };
 
   const onSubmit = async (data) => {
+    if (selectedFiles.length === 0) {
+      toast.warning("Please upload at least one product image");
+      return;
+    }
+
     try {
       setIsSubmitting(true);
-      let imageUrls = "";
+      let imageUrls = [];
 
-      if (selectedFiles) {
+      if (selectedFiles.length > 0) {
         imageUrls = await Promise.all(selectedFiles.map(uploadImageToImgBB));
       }
 
@@ -82,17 +103,17 @@ export default function AddProductForm({ user }) {
 
       console.log("Form Payload:", payload);
       const res = await createProduct(payload);
-      console.log(res)
+
       if (res.insertedId) {
         toast.success("Product created successfully");
-        reset(); // Reset form fields on success
-        setSelectedFiles(null);
-        setImagePreviews(null);
+        reset();
+        setSelectedFiles([]);
+        setImagePreviews([]);
         router.push("/dashboard/seller");
       }
     } catch (error) {
       console.error(error);
-      toast.danger("Failed to create product");
+      toast.warning("Failed to create product");
     } finally {
       setIsSubmitting(false);
     }
@@ -106,36 +127,50 @@ export default function AddProductForm({ user }) {
           <h2 className="text-lg font-medium text-white">Product Image</h2>
         </div>
         <div className="p-6">
+          {/* Image Previews Grid (Moved outside the label) */}
+          {imagePreviews.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4 mb-6">
+              {imagePreviews.map((src, index) => (
+                <div
+                  key={src}
+                  className="relative aspect-square rounded-xl overflow-hidden border border-zinc-700 group"
+                >
+                  <Image
+                    src={src}
+                    fill
+                    alt={`Preview ${index}`}
+                    className="object-cover"
+                  />
+                  {/* Delete Overlay Button */}
+                  <button
+                    type="button"
+                    onClick={() => removeImage(index)}
+                    className="absolute top-2 right-2 bg-red-500/90 text-white p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 z-10"
+                    title="Remove image"
+                  >
+                    <FiX size={16} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Upload Dropzone Area */}
           <label
             htmlFor="product-image"
-            className="border-2 border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-900 rounded-xl p-12 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group"
+            className="border-2 border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-900 rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group"
           >
-            {imagePreviews?.length !== 0 ? (
-              <div className="grid grid-cols-4 gap-3">
-                {imagePreviews?.map((src) => (
-                  <Image key={src} src={src} width={120} height={120} alt="" />
-                ))}
-              </div>
-            ) : (
-              <>
-                <div className="p-4 bg-zinc-800 rounded-full mb-4 group-hover:bg-zinc-700 transition-colors">
-                  <FiImage className="text-2xl text-zinc-400 group-hover:text-zinc-300" />
-                </div>
+            <div className="p-4 bg-zinc-800 rounded-full mb-4 group-hover:bg-zinc-700 transition-colors">
+              <FiImage className="text-2xl text-zinc-400 group-hover:text-zinc-300" />
+            </div>
 
-                <p className="text-sm font-medium text-white mb-1">
-                  Click to upload or drag and drop
-                </p>
+            <p className="text-sm font-medium text-white mb-1">
+              {imagePreviews.length > 0
+                ? "Click to add more images"
+                : "Click to upload or drag and drop"}
+            </p>
 
-                <p className="text-xs text-zinc-500">SVG, PNG, JPG or GIF</p>
-              </>
-            )}
-
-            {selectedFiles &&
-              selectedFiles.map((file) => (
-                <p key={file.index} className="mt-3 text-sm text-emerald-400">
-                  {file.name}
-                </p>
-              ))}
+            <p className="text-xs text-zinc-500">SVG, PNG, JPG or GIF</p>
           </label>
 
           <input
@@ -202,31 +237,38 @@ export default function AddProductForm({ user }) {
                       </ListBox.Item>
 
                       <ListBox.Item
-                        id="clothing"
-                        textValue="Clothing & Apparel"
+                        id="vehicles"
+                        textValue="Vehicles"
                         className="text-zinc-200 rounded-md px-3 py-2 hover:bg-zinc-800 focus:bg-zinc-800"
                       >
                         Vehicles
                       </ListBox.Item>
 
                       <ListBox.Item
-                        id="home"
-                        textValue="Home & Garden"
+                        id="property"
+                        textValue="Property"
                         className="text-zinc-200 rounded-md px-3 py-2 hover:bg-zinc-800 focus:bg-zinc-800"
                       >
                         Property
                       </ListBox.Item>
 
                       <ListBox.Item
-                        id="sports"
-                        textValue="Sports & Outdoors"
+                        id="fashion"
+                        textValue="Fashion"
                         className="text-zinc-200 rounded-md px-3 py-2 hover:bg-zinc-800 focus:bg-zinc-800"
                       >
                         Fashion
                       </ListBox.Item>
                       <ListBox.Item
                         id="sports"
-                        textValue="Sports & Outdoors"
+                        textValue="Sports"
+                        className="text-zinc-200 rounded-md px-3 py-2 hover:bg-zinc-800 focus:bg-zinc-800"
+                      >
+                        Sports
+                      </ListBox.Item>
+                      <ListBox.Item
+                        id="home-living"
+                        textValue="Home & Living"
                         className="text-zinc-200 rounded-md px-3 py-2 hover:bg-zinc-800 focus:bg-zinc-800"
                       >
                         Home & Living
@@ -356,8 +398,8 @@ export default function AddProductForm({ user }) {
           type="button"
           onClick={() => {
             reset();
-            setSelectedFile(null);
-            setImagePreview(null);
+            setSelectedFiles([]);
+            setImagePreviews([]);
           }}
           className="bg-zinc-800 text-zinc-300 hover:bg-zinc-700 px-5 rounded-md"
         >
@@ -366,7 +408,7 @@ export default function AddProductForm({ user }) {
         <Button
           type="submit"
           isDisabled={isSubmitting}
-          className="bg-[#0A7C6E] text-white hover:bg-[#0A7C6E]/90 font-semibold min-w-[120px] rounded-md shadow-[0_0_20px_rgba(91,94,245,0.2)] hover:shadow-[0_0_28px_rgba(91,94,245,0.4)] transition-all duration-200"
+          className="bg-[#0A7C6E] text-white hover:bg-[#0A7C6E]/90 font-semibold min-w-[120px] rounded-md shadow-[0_0_20px_rgba(10,124,110,0.2)] hover:shadow-[0_0_28px_rgba(10,124,110,0.4)] transition-all duration-200"
         >
           {isSubmitting ? "Creating..." : "Create Product"}
         </Button>

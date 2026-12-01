@@ -75,10 +75,13 @@ export default async function ProductDetailsContent({ paramsPromise }) {
   // Role and Ownership Checks
   const isSellerRole = user?.role === "seller";
   const isProductOwner = user?.id === product.sellerInfo?.userId;
-  // Show actions if the user is a buyer, admin, or unauthenticated (to prompt login), AND they aren't the owner
+
+  // Show active purchase buttons ONLY if they are logged in as a buyer/admin, AND are not the owner
   const showPurchaseActions =
-    (!user || user.role === "buyer" || user.role === "admin") &&
-    !isProductOwner;
+    user && (user.role === "buyer" || user.role === "admin") && !isProductOwner;
+
+  // Track if the user is unauthenticated so we can show a login prompt
+  const isUnauthenticated = !user;
 
   // Check if the product is in the wishlist
   let initialIsSaved = false;
@@ -136,7 +139,6 @@ export default async function ProductDetailsContent({ paramsPromise }) {
               <div className="flex flex-wrap items-center gap-3 text-zinc-400">
                 <span className="font-medium text-zinc-300 flex items-center gap-1">
                   Sold by {product?.sellerInfo?.name}
-                  {/* Optional Verification Badge next to name */}
                   <FiCheckCircle className="text-green-500" size={14} />
                 </span>
                 <span>•</span>
@@ -255,7 +257,7 @@ export default async function ProductDetailsContent({ paramsPromise }) {
 
           {/* Right Column (Sidebar: Action & Seller Info) */}
           <div className="space-y-6">
-            {/* Action Card: Purchase (Restricted by Role) */}
+            {/* 1. Action Card for AUTHENTICATED BUYERS */}
             {showPurchaseActions && (
               <div className="rounded-2xl border border-zinc-800 bg-[#18181b] p-6 sticky top-24">
                 <h3 className="mb-4 border-b border-zinc-800/60 pb-4 text-lg font-bold">
@@ -306,7 +308,37 @@ export default async function ProductDetailsContent({ paramsPromise }) {
               </div>
             )}
 
-            {/* Seller Management Alert (If they are the owner) */}
+            {/* 2. Action Card for UNAUTHENTICATED USERS */}
+            {isUnauthenticated && (
+              <div className="rounded-2xl border border-zinc-800 bg-[#18181b] p-6 sticky top-24 text-center">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800/80 text-zinc-400">
+                  <FiShoppingCart size={24} />
+                </div>
+                <h3 className="mb-2 text-lg font-bold text-white">
+                  Want to buy this?
+                </h3>
+                <p className="mb-6 text-sm text-zinc-400">
+                  Please log in to your account to place an order or add this
+                  item to your wishlist.
+                </p>
+                <Link href="/auth/login" className="block w-full">
+                  <button className="w-full rounded-xl bg-[#0A7C6E] py-3.5 font-bold text-white transition-all hover:bg-[#08685d]">
+                    Login to Order
+                  </button>
+                </Link>
+                <div className="mt-4 text-sm text-zinc-500">
+                  Dont have an account?{" "}
+                  <Link
+                    href="/auth/register"
+                    className="text-[#0A7C6E] hover:underline"
+                  >
+                    Sign up
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {/* 3. Seller Management Alert (If they are the owner) */}
             {isProductOwner && (
               <div className="rounded-2xl border border-blue-900/50 bg-blue-900/10 p-6">
                 <h3 className="mb-2 text-lg font-bold text-blue-400">
@@ -323,7 +355,7 @@ export default async function ProductDetailsContent({ paramsPromise }) {
               </div>
             )}
 
-            {/* Seller Information Card */}
+            {/* 4. Seller Information Card */}
             <div className="rounded-2xl border border-zinc-800 bg-[#18181b] p-6">
               <h3 className="mb-6 border-b border-zinc-800/60 pb-4 text-lg font-bold">
                 Seller Information
@@ -363,7 +395,7 @@ export default async function ProductDetailsContent({ paramsPromise }) {
               </div>
             </div>
 
-            {/* Status Card */}
+            {/* 5. Status Card */}
             <div className="flex items-center justify-between rounded-2xl border border-zinc-800 bg-[#27272a]/30 p-4">
               <span className="text-sm text-zinc-400">Listing Status</span>
               <span

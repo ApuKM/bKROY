@@ -1,6 +1,7 @@
 import CheckoutPageClient from "@/components/products/CheckoutPage";
 import { getProductById } from "@/lib/api/products";
 import { getUserSession } from "@/lib/core/session";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 export default async function Page({ params }) {
