@@ -39,3 +39,22 @@ export const getBuyerStats = async (buyerId) => {
     };
   }
 };
+
+//Admin overview and 6 month order stats
+export const getAdminOverviewStats = async () => {
+  try {
+    return await serverFetch(`/api/admin/overview`);
+  } catch (error) {
+    // Return safe fallback data so the UI doesn't crash
+    return {
+      statuses: {
+        pending: 0,
+        processing: 0,
+        shipped: 0,
+        delivered: 0,
+        cancelled: 0,
+      },
+      chartData: [],
+    };
+  }
+};

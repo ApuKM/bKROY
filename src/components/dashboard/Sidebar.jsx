@@ -90,7 +90,7 @@ function getNavItems(role, userId) {
   const adminNavItems = [
     {
       icon: GrOverview,
-      href: "/dashboard/admin/anb",
+      href: "/dashboard/admin",
       label: "Overview",
     },
     {
@@ -107,11 +107,6 @@ function getNavItems(role, userId) {
       icon: Sack,
       href: "/dashboard/admin/payouts-revenue",
       label: "Payouts & Revenue",
-    },
-    {
-      icon: Globe,
-      href: "/dashboard/admin/global-orders",
-      label: "Global Orders",
     },
     {
       icon: Settings,
@@ -138,7 +133,7 @@ export function Sidebar({ role, userId }) {
       return pathname === item.href;
     }
 
-    return pathname === item.href || pathname.startsWith(`${item.href}/`);
+    return pathname === item.href;
   };
 
   const navContent = (
