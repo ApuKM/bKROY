@@ -6,8 +6,15 @@ export const getProducts = async (filters) => {
   const params = new URLSearchParams();
 
   if (filters.searchQuery) params.append("searchQuery", filters.searchQuery);
-  if (filters.category && filters.category !== "All")
-    params.append("category", filters.category.toLowerCase());
+  if (filters.category && filters.category !== "All") {
+    // Transform "Home & Living" -> "home-living", "Electronics" -> "electronics", etc.
+    const formattedCategory = filters.category
+      .toLowerCase()
+      .replace(" & ", "-") // Replace the ampersand and surrounding spaces with a dash
+      .replace(/\s+/g, "-"); // Replace any remaining spaces with a dash
+
+    params.append("category", formattedCategory);
+  }
   if (filters.sort) params.append("sort", filters.sort);
 
   // NEW: Append Pagination Parameters
