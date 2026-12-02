@@ -9,7 +9,7 @@ const PostJobPage = async () => {
       <div className="w-full max-w-4xl">
         {/* Header Section */}
         <div className="mb-8">
-          <h1 className="text-2xl font-semibold text-white">Add New Product</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold text-white">Add New Product</h1>
           <p className="text-zinc-400 text-sm mt-1">
             Fill out the details below to list a new product for sale.
           </p>

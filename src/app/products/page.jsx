@@ -9,9 +9,9 @@ export default async function ProductsPage({ searchParams }) {
 
   return (
     <div className="min-h-screen bg-[#09090b] ">
-      <main className="w-full max-w-7xl mx-auto px-4 md:px-8 py-18 ">
+      <main className="w-full max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-18 ">
         <div className="mb-8 text-center">
-          <h2 className="text-2xl font-bold text-white tracking-tight sm:text-3xl">
+          <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
             Explore Products
           </h2>
           <p className="mt-2 text-sm text-zinc-400">
@@ -45,7 +45,7 @@ async function AsyncProductsList({ searchParams }) {
     limit,
   });
 
-  console.log("products", products)
+  // console.log("products", products)
 
   return <ProductsClientWrapper products={products} total={total} />;
 }

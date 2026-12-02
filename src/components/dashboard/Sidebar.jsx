@@ -176,7 +176,7 @@ export function Sidebar({ role, userId }) {
       {/* Mobile Sidebar */}
       <Drawer>
         <Button
-          className="lg:hidden bg-zinc-800 text-zinc-300"
+          className="lg:hidden bg-zinc-950 text-zinc-300"
           variant="tertiary"
         >
           <Bars />

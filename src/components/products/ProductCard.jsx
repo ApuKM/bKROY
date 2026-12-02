@@ -16,7 +16,7 @@ export default function ProductCard({ product }) {
 
   return (
     <Link href={`/products/${productId}`}>
-      <Card className="group w-full max-w-md overflow-hidden rounded-2xl border border-white/5 bg-[#18181b] font-sans text-white shadow-lg transition-all duration-300 hover:border-[#0A7C6E]/40 hover:shadow-2xl hover:shadow-[#0A7C6E]/10">
+      <Card className="group w-full max-w-xl overflow-hidden rounded-xl border border-white/5 bg-[#18181b] font-sans text-white shadow-lg transition-all duration-300 hover:border-[#0A7C6E]/40 hover:shadow-2xl hover:shadow-[#0A7C6E]/10">
         {/* 1. Top Image Section with Zoom Effect */}
         <div className="relative h-56 w-full overflow-hidden bg-zinc-900">
           <Image

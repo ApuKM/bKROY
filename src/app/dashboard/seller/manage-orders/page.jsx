@@ -27,7 +27,7 @@ export default async function SellerOrdersPage() {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-zinc-950 border border-white/10 p-6 md:p-8 rounded-2xl shadow-xl">
         <div className="space-y-2">
-            <h1 className="text-2xl font-semibold text-white">
+            <h1 className="text-2xl md:text-3xl font-semibold text-white">
               Manage Orders
             </h1>
             <p className="text-zinc-400 text-sm mt-1">

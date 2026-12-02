@@ -22,7 +22,7 @@ export default async function SellerWalletPage() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/10 bg-zinc-950 p-6 rounded-2xl">
         <div>
-          <h1 className="text-2xl font-bold text-white">Wallet & Earnings</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold text-white">Wallet & Earnings</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Manage your platform balance and payouts.
           </p>

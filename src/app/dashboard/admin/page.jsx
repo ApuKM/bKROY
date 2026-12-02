@@ -75,15 +75,15 @@ export default async function AdminOverviewPage() {
         {kpiCards.map((kpi, i) => (
           <div
             key={i}
-            className="border border-white/10 bg-zinc-950 p-5 rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02]"
+            className="border border-white/10 bg-zinc-950 p-2 md:p-4 rounded-2xl flex items-center gap-4 transition-transform hover:scale-[1.02]"
           >
             <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${kpi.bg} ${kpi.color}`}
+              className={`flex h-10 w-10 md:h-12 md:w-12 shrink items-center justify-center rounded-xl ${kpi.bg} ${kpi.color}`}
             >
               <kpi.icon size={20} />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+              <p className="text-xs font-medium text-zinc-400 uppercase">
                 {kpi.title}
               </p>
               <h3 className="text-2xl font-bold text-white truncate">

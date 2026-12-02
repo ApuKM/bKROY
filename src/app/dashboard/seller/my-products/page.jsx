@@ -11,9 +11,9 @@ const MyProductsPage = async () => {
   const sellerProducts = Array.isArray(products) ? products : [];
 
   return (
-    <div className="max-w-7xl mx-auto bg-black text-white px-4 sm:px-6 ">
+    <div className="max-w-7xl mx-auto bg-black text-white ">
        <div className="mb-8 space-y-2">
-        <h1 className="text-2xl font-semibold text-white">
+        <h1 className="text-2xl md:text-3xl font-semibold text-white">
           My Products
         </h1>
         <p className="text-zinc-400 text-sm mt-1">

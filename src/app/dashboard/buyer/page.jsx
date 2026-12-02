@@ -109,9 +109,7 @@ export default async function BuyerDashboardOverview() {
           </Card.Header>
 
           {/* Injected Orders Page Component */}
-          <div className="p-6">
             <BuyerOrdersPage />
-          </div>
         </Card>
       </div>
     </div>

@@ -37,8 +37,8 @@ export default async function BuyerOrdersPage() {
   );
 
   return (
-    <div className="mx-auto max-w-5xl py-0">
-      <h1 className="mb-6 text-2xl font-bold text-white px-6">My Orders</h1>
+    <div className="mx-auto w-full max-w-5xl py-0">
+      <h1 className="mb-6 text-2xl font-bold text-white">My Orders</h1>
 
       {ordersWithProducts && ordersWithProducts.length > 0 ? (
         <OrderListClient initialOrders={ordersWithProducts} />

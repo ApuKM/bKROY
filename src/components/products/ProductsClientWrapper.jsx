@@ -84,7 +84,7 @@ export default function ProductsClientWrapper({ products = [], total = 0 }) {
   }, [filters, pathname, router, searchParams]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 pb-12">
+    <div className="w-full max-w-7xl mx-auto pb-12">
       {/* Search and filter inputs */}
       <ProductFilterBar filters={filters} onFilterChange={handleFilterChange} />
 

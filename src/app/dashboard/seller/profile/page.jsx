@@ -61,7 +61,7 @@ export default async function SellerProfilePage() {
                   >
                     {profile.role} Account
                   </Chip>
-                  <span className="text-sm text-zinc-500 flex items-center gap-1">
+                  <span className="text-sm text-zinc-500 flex items-center gap-1 text-wrap">
                     <FiCalendar /> Joined {joinDate}
                   </span>
                 </div>
@@ -86,14 +86,10 @@ export default async function SellerProfilePage() {
           <Card.Content className="p-6 space-y-6">
             {/* Email Field */}
             <div>
-              <label className="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2 flex">
-                Email Address
-              </label>
-              <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-4 py-3">
-                <div className="flex items-center gap-3 text-zinc-300">
-                  <FiMail className="text-zinc-500" />
-                  <span>{profile.email}</span>
-                </div>
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2 flex">
+                  Email Address
+                </label>
                 {profile.emailVerified ? (
                   <Chip
                     size="sm"
@@ -113,6 +109,12 @@ export default async function SellerProfilePage() {
                     Unverified
                   </Chip>
                 )}
+              </div>
+              <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                <div className="flex items-center gap-3 text-zinc-300">
+                  <FiMail className="text-zinc-500" />
+                  <span>{profile.email}</span>
+                </div>
               </div>
             </div>
 

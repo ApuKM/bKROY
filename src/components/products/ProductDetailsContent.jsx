@@ -104,13 +104,13 @@ export default async function ProductDetailsContent({ paramsPromise }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#09090b] py-8 px-4 font-sans text-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-screen bg-[#09090b] py-8 px-4 font-sans text-white  lg:px-6">
+      <div className="mx-auto max-w-6xl">
         {/* --- Breadcrumbs --- */}
         <nav className="mb-6 flex items-center gap-2 text-sm text-zinc-500">
           <Link
             href="/"
-            className="hover:text-white transition-colors flex items-center gap-1"
+            className="hover:text-white transition-colors  items-center gap-1 hidden sm:flex"
           >
             <FiHome size={14} /> Home
           </Link>
@@ -133,7 +133,7 @@ export default async function ProductDetailsContent({ paramsPromise }) {
 
           <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div>
-              <h1 className="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl leading-tight capitalize">
+              <h1 className="mb-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl leading-tight capitalize">
                 {product?.title}
               </h1>
               <div className="flex flex-wrap items-center gap-3 text-zinc-400">
@@ -149,7 +149,7 @@ export default async function ProductDetailsContent({ paramsPromise }) {
             </div>
 
             <div className="flex w-full flex-col md:w-auto md:items-end">
-              <div className="rounded-xl border border-[#0A7C6E]/20 bg-[#0A7C6E]/10 px-6 py-3 text-3xl font-bold text-[#0A7C6E]">
+              <div className="rounded-xl border border-[#0A7C6E]/20 bg-[#0A7C6E]/10 px-6 py-3 text-2xl md:text-3xl font-bold text-[#0A7C6E]">
                 ৳ {product?.price?.toLocaleString("en-IN")}
               </div>
               <p className="mt-3 flex items-center justify-center gap-1 text-xs text-zinc-500 md:justify-end">
